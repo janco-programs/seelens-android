@@ -5,24 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Janco Programs - SeeLens Traductor</title>
     <style>
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f1115; color: #f0f2f5; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
-        .card { max-width: 650px; width: 100%; background: #181b20; padding: 35px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); text-align: center; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0f1115; color: #f0f2f5; margin: 0; padding: 25px 15px; display: flex; flex-direction: column; align-items: center; }
+        .ad-banner { width: 100%; max-width: 650px; min-height: 60px; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; border-radius: 10px; overflow: hidden; }
+        .card { max-width: 650px; width: 100%; background: #181b20; padding: 35px 25px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); text-align: center; box-sizing: border-box; }
         h1 { margin-top: 0; color: #ffffff; font-size: 28px; }
         .badge { display: inline-block; background: #262b33; color: #4ade80; padding: 4px 12px; border-radius: 20px; font-size: 13px; margin-bottom: 15px; }
         p { color: #b0b6c0; line-height: 1.6; }
-        .btn-download { display: inline-block; margin: 25px 0; padding: 16px 32px; background-color: #22c55e; color: #052e16; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 18px; transition: background 0.2s; }
+        .btn-download { display: inline-block; margin: 25px 0; padding: 16px 32px; background-color: #22c55e; color: #052e16; text-decoration: none; font-weight: bold; border-radius: 10px; font-size: 18px; cursor: pointer; border: none; transition: background 0.2s; }
         .btn-download:hover { background-color: #16a34a; }
+        .note { font-size: 12px; color: #8b949e; margin-top: -10px; margin-bottom: 20px; }
         .privacy { margin-top: 35px; padding-top: 20px; border-top: 1px solid #2a2f3a; text-align: left; font-size: 13px; color: #8b949e; }
         .privacy h3 { color: #c9d1d9; margin-bottom: 8px; }
     </style>
 </head>
 <body>
+
+    <!-- ESPACIO PARA EL BANNER / SCRIPT DE MONETAG -->
+    <div class="ad-banner">
+        <!-- PEGA_AQUI_EL_SCRIPT_DEL_BANNER_DE_MONETAG -->
+    </div>
+
     <div class="card">
         <span class="badge">Android APK • v1.0</span>
         <h1>SeeLens Traductor</h1>
         <p>Traduce textos, mangas y contenido directamente desde la pantalla de tu celular en tiempo real con ventana flotante.</p>
         
-        <a href="https://github.com/janco-programs/seelens-android/releases/download/seelens-v1.0/seelens-v1.0.apk" class="btn-download">⬇ Descargar SeeLens v1.0 (.apk)</a>
+        <button onclick="descargarConAnuncio()" class="btn-download">⬇ Descargar SeeLens v1.0 (.apk)</button>
+        <p class="note">Al hacer clic se abrirá una pestaña de patrocinador y comenzará tu descarga.</p>
 
         <div class="privacy">
             <h3>Política de Privacidad</h3>
@@ -30,5 +39,20 @@
             <p>Esta aplicación utiliza el SDK de publicidad de <strong>Start.io</strong> para mostrar anuncios, el cual puede recopilar identificadores básicos del dispositivo conforme a sus políticas de privacidad.</p>
         </div>
     </div>
+
+    <script>
+        function descargarConAnuncio() {
+            const urlAnuncio = "PEGA_AQUI_TU_DIRECT_LINK_DE_MONETAG";
+            const urlApk = "PEGA_AQUI_EL_ENLACE_COMPLETO_DEL_APK";
+
+            // 1. Abre el Direct Link de Monetag en una pestaña nueva
+            window.open(urlAnuncio, "_blank");
+
+            // 2. Inicia la descarga del APK tras 1 segundo
+            setTimeout(function() {
+                window.location.href = urlApk;
+            }, 1000);
+        }
+    </script>
 </body>
 </html>
